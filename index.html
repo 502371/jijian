@@ -95,16 +95,11 @@ body{
 .plan-inline .plan-label{font-weight:700;color:var(--muted);margin-right:6px;}
 
 .trade-motto{
-  margin:0 0 14px;
-  padding:10px 14px;
+  margin:0 0 14px;padding:10px 14px;
   border-left:3px solid var(--brand);
   background:linear-gradient(90deg, rgba(47,107,255,.07), rgba(47,107,255,0));
   border-radius:0 8px 8px 0;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-  letter-spacing:.2px;
-  font-weight:600;
+  color:var(--muted);font-size:13px;line-height:1.7;letter-spacing:.2px;font-weight:600;
 }
 
 .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:auto;}
@@ -160,8 +155,7 @@ td.empty-position{color:var(--muted);font-weight:600;}
 .calc-inputs input:focus{border-color:var(--brand);}
 .calc-inputs select{
   padding:10px 12px;border:1px solid var(--line);border-radius:8px;
-  font-size:14px;background:#fff;outline:none;font-family:inherit;
-  font-weight:600;color:var(--text);
+  font-size:14px;background:#fff;outline:none;font-family:inherit;font-weight:600;color:var(--text);
 }
 .calc-cols{display:flex;gap:16px;flex-wrap:wrap;}
 .calc-col{flex:1;min-width:190px;display:flex;flex-direction:column;gap:10px;border-radius:10px;padding:14px 16px;}
@@ -172,14 +166,13 @@ td.empty-position{color:var(--muted);font-weight:600;}
 .calc-row .v{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;}
 .calc-col .hint{color:var(--muted);font-size:13px;font-weight:600;}
 
-/* ============ 今日行为 ============ */
+/* 今日行为 */
 .events{margin-top:20px;border-top:1px solid var(--line);padding-top:16px;}
 .events-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
 .events-head .title{font-size:14px;font-weight:700;color:var(--text);margin-right:auto;}
 .events-head .hint{font-size:12px;color:var(--muted);}
 .ev-table-wrap{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:560px;}
 .ev-table{border-collapse:collapse;table-layout:fixed;min-width:100%;}
-
 .ev-table th{
   background:#f2f5fb;color:var(--muted);font-size:12px;font-weight:700;text-align:left;
   padding:10px 12px;border-bottom:1px solid var(--line);border-right:1px solid #f2f5fb;white-space:nowrap;
@@ -188,7 +181,6 @@ td.empty-position{color:var(--muted);font-weight:600;}
 .ev-table th.date-col{width:110px;min-width:110px;}
 .ev-table th.market-col{width:76px;min-width:76px;text-align:center;}
 .ev-table th.phase-col{width:auto;}
-
 .ev-table td{
   padding:8px;border-right:1px solid #f2f5fb;vertical-align:top;
   border-bottom:1px solid #f2f5fb;text-align:left !important;
@@ -202,13 +194,11 @@ td.empty-position{color:var(--muted);font-weight:600;}
 .ev-weekday{font-weight:400;color:var(--muted);font-size:12px;}
 .ev-phase-cell{vertical-align:top !important;}
 .ev-empty{text-align:center !important;color:var(--muted);padding:36px !important;}
-
 .ev-market-cell{vertical-align:middle !important;padding:8px 6px !important;text-align:center !important;}
 .ev-market-cell .ev-select{
   width:100%;margin:0;padding:6px 4px;min-height:30px;line-height:1.2;
   font-size:13px;font-weight:700;text-align:center;text-align-last:center;border-radius:6px;
 }
-
 .ev-toolbar{display:flex;gap:4px;margin-bottom:5px;flex-wrap:wrap;align-items:center;}
 .ev-toolbar > button{
   height:24px;min-width:24px;padding:0 6px;border:1px solid var(--line);border-radius:6px;
@@ -217,14 +207,12 @@ td.empty-position{color:var(--muted);font-weight:600;}
   transition:border-color .15s,color .15s;font-family:inherit;
 }
 .ev-toolbar > button:hover{border-color:var(--brand);color:var(--brand);}
-
 .color-toggle{position:relative;letter-spacing:.5px;}
 .color-toggle::after{
   content:"";position:absolute;left:5px;right:5px;bottom:3px;height:2px;border-radius:2px;
   background:linear-gradient(90deg,#f5222d,#17b26a,#2f6bff,#fa8c16,#722ed1);opacity:.75;
 }
 .color-toggle.open{color:var(--brand);border-color:var(--brand);}
-
 .color-palette{display:none;flex-basis:100%;gap:4px;padding-top:4px;flex-wrap:wrap;}
 .color-palette.open{display:flex;}
 .color-palette .color-btn{
@@ -232,7 +220,6 @@ td.empty-position{color:var(--muted);font-weight:600;}
   box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0;transition:transform .12s,box-shadow .12s;
 }
 .color-palette .color-btn:hover{transform:scale(1.12);box-shadow:0 0 0 2px var(--brand);}
-
 .ev-editor{
   min-height:90px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;
   font-size:13px;line-height:1.6;background:#fff;color:var(--text);outline:none;
@@ -241,7 +228,6 @@ td.empty-position{color:var(--muted);font-weight:600;}
 .ev-editor:focus{border-color:var(--brand);}
 .ev-editor:empty::before{content:attr(data-placeholder);color:#b6bfd0;pointer-events:none;}
 .ev-editor p,.ev-editor div{text-align:left !important;}
-
 .ev-select{
   width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;
   font-size:13px;font-family:inherit;background:#fff;color:var(--text);
@@ -249,7 +235,7 @@ td.empty-position{color:var(--muted);font-weight:600;}
 }
 .ev-select:focus{border-color:var(--brand);}
 
-/* ============ 本周回顾 / 展望 ============ */
+/* 本周回顾 / 展望 */
 .week-notes{margin-bottom:12px;}
 .week-notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .week-note-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
@@ -260,7 +246,7 @@ td.empty-position{color:var(--muted);font-weight:600;}
 .week-note-editor{min-height:110px;font-size:13px;}
 .week-note-editor:empty::before{content:attr(data-placeholder);color:#b6bfd0;pointer-events:none;}
 
-/* ============ 记录区：本周回顾与展望 ============ */
+/* 记录区本周回顾与展望 */
 .ev-review{margin:0 0 14px;}
 .ev-review-wrap{overflow-x:auto;}
 .rv-inner{display:flex;flex-direction:column;gap:8px;min-width:680px;}
@@ -288,17 +274,14 @@ td.empty-position{color:var(--muted);font-weight:600;}
 .rv-cell:last-child{border-right:none;}
 .rv-empty-inline{color:var(--muted);}
 .review-empty{color:var(--muted);font-size:13px;padding:20px;text-align:center;}
-
-.rv-date-pick{
-  display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600;
-}
+.rv-date-pick{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600;}
 .rv-date-pick input{
   padding:5px 8px;border:1px solid var(--line);border-radius:6px;font-size:12px;
   font-family:inherit;background:#fff;color:var(--text);outline:none;
 }
 .rv-date-pick input:focus{border-color:var(--brand);}
 
-/* ============ 手动记录区域 ============ */
+/* 手动记录 */
 .mb-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;}
 .mb-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
 .mb-title{font-size:14px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;}
@@ -316,7 +299,6 @@ td.empty-position{color:var(--muted);font-weight:600;}
   display:inline-block;width:18px;height:18px;border-radius:4px;
   background:var(--manual-mark);border:1px solid #b8c6e6;vertical-align:middle;
 }
-
 .mb-filter-bar{
   display:flex;flex-wrap:wrap;align-items:center;gap:8px;
   padding:8px 10px;margin-bottom:10px;
@@ -341,9 +323,7 @@ td.empty-position{color:var(--muted);font-weight:600;}
   color:var(--text);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;
 }
 .mb-filter-btn:hover{border-color:var(--brand);color:var(--brand);}
-.mb-range-text{
-  font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap;font-weight:600;
-}
+.mb-range-text{font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap;font-weight:600;}
 
 .mb-wrap{overflow:auto;border:1px solid #aeb8cc;border-radius:8px;background:#fff;}
 .mb-table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:900px;white-space:normal;}
@@ -352,9 +332,7 @@ td.empty-position{color:var(--muted);font-weight:600;}
   text-align:center !important;padding:8px 10px !important;border:1px solid #aeb8cc !important;
   position:static;z-index:auto;white-space:nowrap;
 }
-.mb-table thead th.mb-date-th{
-  width:150px;min-width:150px;color:var(--muted);font-size:12px;
-}
+.mb-table thead th.mb-date-th{width:150px;min-width:150px;color:var(--muted);font-size:12px;}
 .mb-head-text{
   outline:none;min-height:20px;padding:2px 4px;border-radius:4px;text-align:center;
   font-size:13px;font-weight:700;color:var(--text);word-break:break-word;
@@ -362,7 +340,6 @@ td.empty-position{color:var(--muted);font-weight:600;}
 }
 .mb-head-text:focus{background:#fff;box-shadow:inset 0 0 0 1px var(--brand);}
 .mb-head-text:empty::before{content:attr(data-placeholder);color:#b6bfd0;font-weight:400;pointer-events:none;}
-
 .mb-table tbody tr:hover{background:transparent;}
 .mb-table td.mb-date-cell{
   width:150px;min-width:150px;border:1px solid #aeb8cc !important;background:#f8faff;
@@ -373,11 +350,8 @@ td.empty-position{color:var(--muted);font-weight:600;}
   width:100%;min-width:0;color:var(--text);font-family:inherit;outline:none;
   cursor:pointer;padding:0;height:22px;line-height:22px;
 }
-.mb-date-input::-webkit-calendar-picker-indicator{
-  width:12px;height:12px;padding:0;margin:0;opacity:.35;cursor:pointer;
-}
+.mb-date-input::-webkit-calendar-picker-indicator{width:12px;height:12px;padding:0;margin:0;opacity:.35;cursor:pointer;}
 .mb-weekday{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px;}
-
 .mb-table td.mb-cell{
   border:1px solid #aeb8cc !important;height:62px;padding:0 !important;
   vertical-align:middle !important;text-align:center !important;position:relative;
@@ -399,24 +373,13 @@ td.empty-position{color:var(--muted);font-weight:600;}
 .mb-cell.marked .mb-mark{background:#9fb4e6;border-color:#839bd6;opacity:1;}
 .mb-wrap.coloring .mb-cell{cursor:pointer;}
 .mb-wrap.coloring .mb-text{pointer-events:none;}
-
 .mb-table tbody tr.mb-week-sep td{
-  border:1px solid #aeb8cc !important;
-  background:#eef3fc !important;
-  color:#5b6b8c;
-  font-size:12px;
-  font-weight:700;
-  text-align:left !important;
-  padding:6px 10px !important;
-  letter-spacing:.2px;
+  border:1px solid #aeb8cc !important;background:#eef3fc !important;color:#5b6b8c;
+  font-size:12px;font-weight:700;text-align:left !important;padding:6px 10px !important;letter-spacing:.2px;
 }
 .mb-table tbody tr.mb-empty-row td{
-  border:1px solid #aeb8cc !important;
-  background:#fff !important;
-  color:var(--muted);
-  font-size:13px;
-  text-align:center !important;
-  padding:28px !important;
+  border:1px solid #aeb8cc !important;background:#fff !important;color:var(--muted);
+  font-size:13px;text-align:center !important;padding:28px !important;
 }
 
 @media (max-width:640px){
@@ -454,7 +417,7 @@ td.empty-position{color:var(--muted);font-weight:600;}
     <button data-tab="manual">手动记录</button>
   </div>
 
-  <!-- ============ 汇总区 ============ -->
+  <!-- 汇总区 -->
   <section class="panel active" id="panel-summary">
     <div class="cards">
       <div class="card"><div class="k">最新总资产</div><div class="v" id="c-total">--</div></div>
@@ -497,7 +460,7 @@ td.empty-position{color:var(--muted);font-weight:600;}
     </div>
   </section>
 
-  <!-- ============ 交易区 ============ -->
+  <!-- 交易区 -->
   <section class="panel" id="panel-trade">
     <form class="form-row" id="tradeForm">
       <input type="date" id="tDate" required>
@@ -550,7 +513,7 @@ td.empty-position{color:var(--muted);font-weight:600;}
     </div>
   </section>
 
-  <!-- ============ 记录区 ============ -->
+  <!-- 记录区 -->
   <section class="panel" id="panel-record">
     <form class="form-row" id="recordForm">
       <input type="date" id="rDate" required>
@@ -597,7 +560,7 @@ td.empty-position{color:var(--muted);font-weight:600;}
     </div>
   </section>
 
-  <!-- ============ 计算区 ============ -->
+  <!-- 计算区 -->
   <section class="panel" id="panel-calc">
     <div class="calc">
       <div class="calc-inputs">
@@ -639,7 +602,6 @@ td.empty-position{color:var(--muted);font-weight:600;}
           <span class="mb-range-text" id="evRangeText"></span>
         </div>
 
-        <!-- 本周回顾 / 本周展望：按周时显示在日行为记录上方 -->
         <div class="week-notes" id="weekNotesWrap" style="display:none;">
           <div class="week-notes-grid">
             <div class="week-note-card">
@@ -702,12 +664,11 @@ td.empty-position{color:var(--muted);font-weight:600;}
           </table>
         </div>
         <div class="status" id="evStatus"></div>
-
       </div>
     </div>
   </section>
 
-  <!-- ============ 手动记录 ============ -->
+  <!-- 手动记录 -->
   <section class="panel" id="panel-manual">
     <div class="mb-panel">
       <div class="mb-toolbar">
@@ -783,9 +744,7 @@ const isValidDateStr = s => {
   return !isNaN(d.getTime());
 };
 
-/* ============================================================
- *  中国法定节假日
- * ============================================================ */
+/* 中国法定节假日 */
 const CN_HOLIDAYS = new Set([
   '2024-01-01',
   '2024-02-09','2024-02-10','2024-02-11','2024-02-12','2024-02-13','2024-02-14','2024-02-15','2024-02-16',
@@ -854,11 +813,7 @@ function getWeekStart(dateStr) {
 function getWeekRange(dateStr) {
   const start = getWeekStart(dateStr);
   if (!start) return null;
-  return {
-    start,
-    end: addDaysStr(start, 4),
-    sunday: addDaysStr(start, 6)
-  };
+  return { start, end: addDaysStr(start, 4), sunday: addDaysStr(start, 6) };
 }
 
 function getMonthRange(dateStr) {
@@ -899,9 +854,7 @@ function isDateInFilter(dateStr, ui) {
 const getManualFilterRange = getFilterRange;
 const isDateInManualFilter = isDateInFilter;
 
-/* ============================================================
- *  HTML 清洗
- * ============================================================ */
+/* HTML 清洗 */
 function sanitizeHTML(html) {
   if (!html) return '';
   const template = document.createElement('template');
@@ -930,81 +883,6 @@ function toDisplayHTML(str) {
  *  本地存储
  * ============================================================ */
 const STORE_KEY = 'stock_trade_helper_v1';
-// ===== Supabase 同步 =====
-const SUPABASE_URL = 'https://alypyljxwuwrzpprlabi.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_sb_publishable_6dHAQ5d0fsmzrcS_7axGJA_fDtiQf5M';
-const SYNC_CODE = 'jijian_sync_2026'; // 电脑和手机必须完全一致
-
-let cloudReady = false;
-let pushTimer = null;
-
-async function pullFromCloud() {
-  try {
-    const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/sync_data?id=eq.${encodeURIComponent(SYNC_CODE)}`,
-      {
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`
-        }
-      }
-    );
-    if (!res.ok) throw new Error('拉取失败: ' + res.status);
-
-    const rows = await res.json();
-    if (rows && rows[0] && rows[0].content) {
-      Object.assign(state, rows[0].content);
-      originalSaveState();
-
-      if (typeof renderSummary === 'function') renderSummary();
-      if (typeof renderTrades === 'function') renderTrades();
-      if (typeof renderRecords === 'function') renderRecords();
-      if (typeof renderEvents === 'function') renderEvents();
-      if (typeof renderWeeklyReview === 'function') renderWeeklyReview();
-      if (typeof renderManualBoard === 'function') renderManualBoard();
-      if (typeof updateTradePlan === 'function') updateTradePlan();
-    }
-    cloudReady = true;
-  } catch (e) {
-    console.warn('云端拉取失败，可先使用本地数据', e);
-    cloudReady = true;
-  }
-}
-
-function pushToCloud() {
-  if (!cloudReady) return;
-  clearTimeout(pushTimer);
-  pushTimer = setTimeout(async () => {
-    try {
-      await fetch(`${SUPABASE_URL}/rest/v1/sync_data?on_conflict=id`, {
-        method: 'POST',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'resolution=merge-duplicates'
-        },
-        body: JSON.stringify({
-          id: SYNC_CODE,
-          content: state,
-          updated_at: new Date().toISOString()
-        })
-      });
-    } catch (e) {
-      console.warn('云端保存失败', e);
-    }
-  }, 1500);
-}
-
-const originalSaveState = saveState;
-saveState = function() {
-  originalSaveState();
-  pushToCloud();
-};
-
-window.addEventListener('load', () => {
-  pullFromCloud();
-});
 let state = {
   initialCapital: 100000,
   summary: [],
@@ -1040,6 +918,121 @@ function saveState() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
   catch (e) { console.warn('保存失败', e); }
 }
+
+/* ============================================================
+ *  Supabase 云同步
+ * ============================================================ */
+const SUPABASE_URL = 'https://alypyljxwuwrzpprlabi.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_6dHAQ5d0fsmzrcS_7axGJA_fDtiQf5M';
+const SYNC_CODE = 'jijian_sync_2026';
+
+let cloudReady = false;
+let pushTimer = null;
+let syncStatusTimer = null;
+
+function showSyncStatus(msg, isError = false) {
+  let el = document.getElementById('cloudSyncStatus');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'cloudSyncStatus';
+    el.style.cssText =
+      'position:fixed;right:12px;bottom:12px;z-index:9999;' +
+      'padding:6px 10px;border-radius:8px;font-size:12px;' +
+      'background:#fff;border:1px solid #e8ecf4;box-shadow:0 2px 8px rgba(0,0,0,.08);' +
+      'max-width:80vw;word-break:break-word;';
+    document.body.appendChild(el);
+  }
+  clearTimeout(syncStatusTimer);
+  el.style.display = 'block';
+  el.textContent = msg;
+  el.style.color = isError ? '#f5222d' : '#12a150';
+  if (!isError) {
+    syncStatusTimer = setTimeout(() => { el.style.display = 'none'; }, 3000);
+  }
+}
+
+async function pullFromCloud() {
+  try {
+    showSyncStatus('正在拉取云端数据…');
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/sync_data?id=eq.${encodeURIComponent(SYNC_CODE)}`,
+      {
+        headers: {
+          'apikey': SUPABASE_KEY
+        }
+      }
+    );
+
+    const text = await res.text();
+    if (!res.ok) throw new Error(`${res.status} ${text}`);
+
+    const rows = JSON.parse(text || '[]');
+    if (rows[0] && rows[0].content) {
+      Object.assign(state, rows[0].content);
+      if (!state.weekNotes) state.weekNotes = {};
+      originalSaveState();
+
+      if (typeof renderSummary === 'function') renderSummary();
+      if (typeof renderTrades === 'function') renderTrades();
+      if (typeof renderRecords === 'function') renderRecords();
+      if (typeof renderEvents === 'function') renderEvents();
+      if (typeof renderWeeklyReview === 'function') renderWeeklyReview();
+      if (typeof renderManualBoard === 'function') renderManualBoard();
+      if (typeof updateTradePlan === 'function') updateTradePlan();
+
+      showSyncStatus('云端同步成功 ✓');
+      cloudReady = true;
+    } else {
+      cloudReady = true;
+      showSyncStatus('云端暂无数据，本地修改后会自动上传');
+      pushToCloud();
+    }
+  } catch (e) {
+    console.error('云端拉取失败', e);
+    cloudReady = true;
+    showSyncStatus('云端拉取失败：' + e.message, true);
+  }
+}
+
+function pushToCloud() {
+  if (!cloudReady) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(async () => {
+    try {
+      showSyncStatus('正在保存到云端…');
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/sync_data?on_conflict=id`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates'
+        },
+        body: JSON.stringify({
+          id: SYNC_CODE,
+          content: state,
+          updated_at: new Date().toISOString()
+        })
+      });
+
+      const text = await res.text();
+      if (!res.ok) throw new Error(`${res.status} ${text}`);
+      showSyncStatus('已保存到云端 ✓');
+    } catch (e) {
+      console.error('云端保存失败', e);
+      showSyncStatus('云端保存失败：' + e.message, true);
+    }
+  }, 1500);
+}
+
+const originalSaveState = saveState;
+saveState = function() {
+  originalSaveState();
+  pushToCloud();
+};
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) pullFromCloud();
+});
 
 /* ============================================================
  *  标签页切换
@@ -1151,7 +1144,7 @@ document.querySelectorAll('#panel-record thead th[data-sort]').forEach(th => {
 });
 
 /* ============================================================
- *  从交易区计算（统一分组，修复仓位）
+ *  交易计算
  * ============================================================ */
 function buildTradeGroups(trades) {
   const codeByName = new Map();
@@ -1207,10 +1200,7 @@ function computeTradeMetrics() {
 
     if (qty > 0 && costAmt > 0) {
       holdingCost += costAmt;
-      holdings.push({
-        code: list[0].code, name: list[0].name,
-        qty, cost: costAmt / qty
-      });
+      holdings.push({ code: list[0].code, name: list[0].name, qty, cost: costAmt / qty });
     }
   });
 
@@ -1700,13 +1690,7 @@ function renderRecords() {
       tip = `持仓 ${fmt(holdQty, 0)} 股 ×（${fmt(closePrice, 2)} − ${fmt(prevClose, 2)}）`;
     }
 
-    return {
-      ...r,
-      _profitEff: profitEff,
-      _lossEff: lossEff,
-      _pnl: pnl,
-      _tip: tip
-    };
+    return { ...r, _profitEff: profitEff, _lossEff: lossEff, _pnl: pnl, _tip: tip };
   });
 
   const sorted = sortList(enriched, recordSort, recordGetters);
@@ -1737,7 +1721,6 @@ function renderRecords() {
   }).join('');
 }
 
-/* 记录区：本周回顾与展望（读取计算区同一周的周笔记） */
 function renderWeeklyReview() {
   const box = $('evReview');
   if (!box) return;
@@ -2164,9 +2147,7 @@ $('evBody').addEventListener('click', e => {
   editor.dispatchEvent(new Event('input', { bubbles: true }));
 });
 
-/* ============================================================
- *  本周回顾 / 展望 事件绑定
- * ============================================================ */
+/* 本周回顾 / 展望事件 */
 function bindWeekNoteEvents() {
   const wrap = $('weekNotesWrap');
   if (!wrap) return;
@@ -2254,10 +2235,7 @@ function createManualBoard(rows = 5, cols = 8) {
     cells.push(row);
   }
   const anchor = dates[dates.length - 1] || todayStr();
-  return {
-    rows, cols, dates, headers, cells,
-    ui: { mode: 'month', anchor }
-  };
+  return { rows, cols, dates, headers, cells, ui: { mode: 'month', anchor } };
 }
 
 function ensureManualBoard() {
@@ -2291,9 +2269,7 @@ function ensureManualBoard() {
   const hasAnyDate = mb.dates.some(d => isValidDateStr(d));
   if (!hasAnyDate) {
     const recent = getRecentTradingDays(todayStr(), mb.rows);
-    for (let r = 0; r < mb.rows; r++) {
-      mb.dates[r] = recent[r] || '';
-    }
+    for (let r = 0; r < mb.rows; r++) mb.dates[r] = recent[r] || '';
   }
   for (let r = 0; r < mb.rows; r++) {
     if (!isValidDateStr(mb.dates[r])) {
@@ -2318,9 +2294,7 @@ function ensureManualBoard() {
   }
   if (!lastDate) lastDate = todayStr();
 
-  if (!mb.ui || typeof mb.ui !== 'object') {
-    mb.ui = { mode: 'month', anchor: lastDate };
-  }
+  if (!mb.ui || typeof mb.ui !== 'object') mb.ui = { mode: 'month', anchor: lastDate };
   if (mb.ui.mode !== 'week' && mb.ui.mode !== 'month') mb.ui.mode = 'month';
   if (!isValidDateStr(mb.ui.anchor)) mb.ui.anchor = lastDate;
 
@@ -2358,9 +2332,7 @@ function renderManualBoard() {
   for (let r = 0; r < mb.rows; r++) {
     const d = mb.dates[r];
     if (!isValidDateStr(d)) continue;
-    if (d >= range.start && d <= range.end) {
-      visible.push({ r, date: d });
-    }
+    if (d >= range.start && d <= range.end) visible.push({ r, date: d });
   }
   visible.sort((a, b) => a.date.localeCompare(b.date) || a.r - b.r);
 
@@ -2397,17 +2369,11 @@ function renderManualBoard() {
       weekNo++;
       const items = groups.get(ws).slice().sort((a, b) => a.date.localeCompare(b.date) || a.r - b.r);
       const we = addDaysStr(ws, 4);
-      const startLabel = ws.slice(5);
-      const endLabel = we.slice(5);
-      tbody += `<tr class="mb-week-sep"><td colspan="${mb.cols + 1}">第 ${weekNo} 周 · ${esc(startLabel)} ~ ${esc(endLabel)} · ${items.length} 条</td></tr>`;
-      items.forEach(item => {
-        tbody += buildManualRow(mb, item.r, item.date);
-      });
+      tbody += `<tr class="mb-week-sep"><td colspan="${mb.cols + 1}">第 ${weekNo} 周 · ${esc(ws.slice(5))} ~ ${esc(we.slice(5))} · ${items.length} 条</td></tr>`;
+      items.forEach(item => { tbody += buildManualRow(mb, item.r, item.date); });
     });
   } else {
-    visible.forEach(item => {
-      tbody += buildManualRow(mb, item.r, item.date);
-    });
+    visible.forEach(item => { tbody += buildManualRow(mb, item.r, item.date); });
   }
 
   tbody += `</tbody>`;
@@ -2507,7 +2473,6 @@ $('mbTable').addEventListener('change', e => {
 
   state.manualBoard.dates[r] = v;
   saveState();
-
   renderManualBoard();
 
   if (!isDateInFilter(v, state.manualBoard.ui)) {
@@ -2536,9 +2501,7 @@ $('mbTable').addEventListener('click', e => {
 
   if ($('mbWrap').classList.contains('coloring')) {
     const td = e.target.closest('td.mb-cell');
-    if (td) {
-      toggleManualMark(Number(td.dataset.r), Number(td.dataset.c));
-    }
+    if (td) toggleManualMark(Number(td.dataset.r), Number(td.dataset.c));
   }
 });
 
@@ -2553,7 +2516,7 @@ $('mbColorMode').addEventListener('click', () => {
 });
 
 /* ============================================================
- *  筛选事件绑定（手动记录 / 交易 / 计算）
+ *  筛选事件绑定
  * ============================================================ */
 function bindFilterEvents(prefix, getFilter, rerender) {
   const modeWeek = $(prefix + 'ModeWeek');
@@ -2612,11 +2575,8 @@ function bindFilterEvents(prefix, getFilter, rerender) {
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
       const f = getFilter();
-      if (f.mode === 'week') {
-        f.anchor = addDaysStr(f.anchor, -7);
-      } else {
-        f.anchor = shiftMonthAnchor(f.anchor, -1);
-      }
+      if (f.mode === 'week') f.anchor = addDaysStr(f.anchor, -7);
+      else f.anchor = shiftMonthAnchor(f.anchor, -1);
       saveState();
       rerender();
     });
@@ -2625,11 +2585,8 @@ function bindFilterEvents(prefix, getFilter, rerender) {
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
       const f = getFilter();
-      if (f.mode === 'week') {
-        f.anchor = addDaysStr(f.anchor, 7);
-      } else {
-        f.anchor = shiftMonthAnchor(f.anchor, 1);
-      }
+      if (f.mode === 'week') f.anchor = addDaysStr(f.anchor, 7);
+      else f.anchor = shiftMonthAnchor(f.anchor, 1);
       saveState();
       rerender();
     });
@@ -2675,9 +2632,7 @@ $('mbAddRow').addEventListener('click', () => {
 
   saveState();
   renderManualBoard();
-  setStatus('manualStatus',
-    `已添加 ${newDate}${switched ? '，并切换到对应周视图' : ''}`,
-    'ok');
+  setStatus('manualStatus', `已添加 ${newDate}${switched ? '，并切换到对应周视图' : ''}`, 'ok');
 });
 
 $('mbDelRow').addEventListener('click', () => {
@@ -2732,7 +2687,7 @@ $('mbClear').addEventListener('click', () => {
 });
 
 /* ============================================================
- *  行情数据接口
+ *  行情接口
  * ============================================================ */
 function loadScript(url, charset) {
   return new Promise((resolve, reject) => {
@@ -2896,6 +2851,9 @@ function init() {
 
   updateSortIndicators('#panel-trade', tradeSort);
   updateSortIndicators('#panel-record', recordSort);
+
+  // 页面加载后拉取云端数据
+  setTimeout(pullFromCloud, 800);
 }
 
 init();
