@@ -930,6 +930,81 @@ function toDisplayHTML(str) {
  *  本地存储
  * ============================================================ */
 const STORE_KEY = 'stock_trade_helper_v1';
+// ===== Supabase 同步 =====
+const SUPABASE_URL = 'https://你的项目地址.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_你的密钥';
+const SYNC_CODE = 'jijian_sync_2026'; // 电脑和手机必须完全一致
+
+let cloudReady = false;
+let pushTimer = null;
+
+async function pullFromCloud() {
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/sync_data?id=eq.${encodeURIComponent(SYNC_CODE)}`,
+      {
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`
+        }
+      }
+    );
+    if (!res.ok) throw new Error('拉取失败: ' + res.status);
+
+    const rows = await res.json();
+    if (rows && rows[0] && rows[0].content) {
+      Object.assign(state, rows[0].content);
+      originalSaveState();
+
+      if (typeof renderSummary === 'function') renderSummary();
+      if (typeof renderTrades === 'function') renderTrades();
+      if (typeof renderRecords === 'function') renderRecords();
+      if (typeof renderEvents === 'function') renderEvents();
+      if (typeof renderWeeklyReview === 'function') renderWeeklyReview();
+      if (typeof renderManualBoard === 'function') renderManualBoard();
+      if (typeof updateTradePlan === 'function') updateTradePlan();
+    }
+    cloudReady = true;
+  } catch (e) {
+    console.warn('云端拉取失败，可先使用本地数据', e);
+    cloudReady = true;
+  }
+}
+
+function pushToCloud() {
+  if (!cloudReady) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(async () => {
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/sync_data?on_conflict=id`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates'
+        },
+        body: JSON.stringify({
+          id: SYNC_CODE,
+          content: state,
+          updated_at: new Date().toISOString()
+        })
+      });
+    } catch (e) {
+      console.warn('云端保存失败', e);
+    }
+  }, 1500);
+}
+
+const originalSaveState = saveState;
+saveState = function() {
+  originalSaveState();
+  pushToCloud();
+};
+
+window.addEventListener('load', () => {
+  pullFromCloud();
+});
 let state = {
   initialCapital: 100000,
   summary: [],
