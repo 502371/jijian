@@ -22,21 +22,36 @@ body{
 .app{max-width:1280px;margin:0 auto;padding:16px 16px 60px;}
 
 .topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  background:var(--brand);color:#fff;padding:16px 22px;border-radius:var(--radius);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:var(--brand);color:#fff;padding:14px 20px;border-radius:var(--radius);
 }
 .brand{font-size:18px;font-weight:700;letter-spacing:.5px;}
 .cap-box{display:flex;align-items:center;gap:8px;font-size:13px;}
 .cap-box input{
-  width:140px;padding:7px 10px;border-radius:8px;border:none;outline:none;
+  width:130px;padding:7px 10px;border-radius:8px;border:none;outline:none;
   background:rgba(255,255,255,.22);color:#fff;font-size:13px;font-variant-numeric:tabular-nums;
 }
 .cap-box input::placeholder{color:rgba(255,255,255,.8);}
 .cap-box button{
-  padding:7px 14px;border-radius:8px;border:none;background:#fff;color:var(--brand);
+  padding:7px 12px;border-radius:8px;border:none;background:#fff;color:var(--brand);
   font-weight:700;cursor:pointer;font-size:13px;
 }
 .cap-box button:hover{background:#eef3ff;}
+
+.sync-box{
+  display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap;
+}
+.sync-badge{
+  padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;
+  font-weight:700;white-space:nowrap;
+}
+.sync-badge.ok{background:#e9f9f0;color:#12a150;}
+.sync-badge.err{background:#fff1f0;color:#f5222d;}
+.sync-box button{
+  padding:5px 9px;border-radius:7px;border:1px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.12);color:#fff;font-size:12px;font-weight:600;cursor:pointer;
+}
+.sync-box button:hover{background:rgba(255,255,255,.25);}
 
 .tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap;}
 .tabs button{
@@ -406,6 +421,11 @@ td.empty-position{color:var(--muted);font-weight:600;}
       <label>初始资金</label>
       <input type="number" id="initialCapital" step="0.01" placeholder="100000">
       <button id="saveCap">保存</button>
+    </div>
+    <div class="sync-box">
+      <span class="sync-badge" id="syncBadge">☁️ 未同步</span>
+      <button type="button" id="syncPushBtn">上传云端</button>
+      <button type="button" id="syncPullBtn">拉取云端</button>
     </div>
   </div>
 
@@ -928,38 +948,31 @@ const SYNC_CODE = 'jijian_sync_2026';
 
 let cloudReady = false;
 let pushTimer = null;
-let syncStatusTimer = null;
+let isPushing = false;
+let pendingPush = false;
 
-function showSyncStatus(msg, isError = false) {
-  let el = document.getElementById('cloudSyncStatus');
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'cloudSyncStatus';
-    el.style.cssText =
-      'position:fixed;right:12px;bottom:12px;z-index:9999;' +
-      'padding:6px 10px;border-radius:8px;font-size:12px;' +
-      'background:#fff;border:1px solid #e8ecf4;box-shadow:0 2px 8px rgba(0,0,0,.08);' +
-      'max-width:80vw;word-break:break-word;';
-    document.body.appendChild(el);
-  }
-  clearTimeout(syncStatusTimer);
-  el.style.display = 'block';
-  el.textContent = msg;
-  el.style.color = isError ? '#f5222d' : '#12a150';
-  if (!isError) {
-    syncStatusTimer = setTimeout(() => { el.style.display = 'none'; }, 3000);
-  }
+function setSyncBadge(text, type) {
+  const badge = $('syncBadge');
+  if (!badge) return;
+  badge.textContent = text;
+  badge.className = 'sync-badge' + (type ? ' ' + type : '');
 }
 
-async function pullFromCloud() {
+function showSyncStatus(msg, isError = false) {
+  setSyncBadge(msg, isError ? 'err' : 'ok');
+  setStatus('summaryStatus', msg, isError ? 'err' : 'ok');
+}
+
+async function pullFromCloud(silent = false) {
   try {
-    showSyncStatus('正在拉取云端数据…');
+    if (!silent) setSyncBadge('☁️ 拉取中…', '');
     const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/sync_data?id=eq.${encodeURIComponent(SYNC_CODE)}`,
+      `${SUPABASE_URL}/rest/v1/sync_data?id=eq.${encodeURIComponent(SYNC_CODE)}&select=*`,
       {
         headers: {
           'apikey': SUPABASE_KEY
-        }
+        },
+        cache: 'no-store'
       }
     );
 
@@ -967,9 +980,15 @@ async function pullFromCloud() {
     if (!res.ok) throw new Error(`${res.status} ${text}`);
 
     const rows = JSON.parse(text || '[]');
+    cloudReady = true;
+
     if (rows[0] && rows[0].content) {
       Object.assign(state, rows[0].content);
       if (!state.weekNotes) state.weekNotes = {};
+      if (!state.tradeFilter) state.tradeFilter = ensureFilterState(state.tradeFilter);
+      if (!state.eventFilter) state.eventFilter = ensureFilterState(state.eventFilter);
+      if (!state.manualBoard) ensureManualBoard();
+
       originalSaveState();
 
       if (typeof renderSummary === 'function') renderSummary();
@@ -979,27 +998,36 @@ async function pullFromCloud() {
       if (typeof renderWeeklyReview === 'function') renderWeeklyReview();
       if (typeof renderManualBoard === 'function') renderManualBoard();
       if (typeof updateTradePlan === 'function') updateTradePlan();
+      if (typeof updateCalc === 'function') updateCalc();
+      if (typeof renderEvents === 'function') renderEvents();
 
-      showSyncStatus('云端同步成功 ✓');
-      cloudReady = true;
+      const t = rows[0].updated_at || '';
+      const timeStr = t ? new Date(t).toLocaleTimeString('zh-CN', { hour12: false }) : '';
+      setSyncBadge('✅ 已同步' + (timeStr ? ' ' + timeStr : ''), 'ok');
     } else {
-      cloudReady = true;
-      showSyncStatus('云端暂无数据，本地修改后会自动上传');
-      pushToCloud();
+      setSyncBadge('☁️ 云端为空，准备上传', '');
+      await pushToCloud(true);
     }
   } catch (e) {
     console.error('云端拉取失败', e);
     cloudReady = true;
-    showSyncStatus('云端拉取失败：' + e.message, true);
+    setSyncBadge('❌ 拉取失败', 'err');
+    if (!silent) alert('拉取云端失败：' + e.message);
   }
 }
 
-function pushToCloud() {
-  if (!cloudReady) return;
-  clearTimeout(pushTimer);
-  pushTimer = setTimeout(async () => {
+async function pushToCloud(immediate = false) {
+  if (!cloudReady && !immediate) return;
+  if (isPushing) {
+    pendingPush = true;
+    return;
+  }
+
+  const doPush = async () => {
+    isPushing = true;
+    pendingPush = false;
     try {
-      showSyncStatus('正在保存到云端…');
+      setSyncBadge('☁️ 上传中…', '');
       const res = await fetch(`${SUPABASE_URL}/rest/v1/sync_data?on_conflict=id`, {
         method: 'POST',
         headers: {
@@ -1016,22 +1044,68 @@ function pushToCloud() {
 
       const text = await res.text();
       if (!res.ok) throw new Error(`${res.status} ${text}`);
-      showSyncStatus('已保存到云端 ✓');
+
+      const now = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+      setSyncBadge('✅ 已同步 ' + now, 'ok');
     } catch (e) {
       console.error('云端保存失败', e);
-      showSyncStatus('云端保存失败：' + e.message, true);
+      setSyncBadge('❌ 上传失败', 'err');
+    } finally {
+      isPushing = false;
+      if (pendingPush) {
+        pendingPush = false;
+        pushToCloud(true);
+      }
     }
-  }, 1500);
+  };
+
+  clearTimeout(pushTimer);
+  if (immediate) {
+    await doPush();
+  } else {
+    pushTimer = setTimeout(doPush, 500);
+  }
 }
+
+/* 关闭页面时尽量补发 */
+function flushPushOnExit() {
+  if (!cloudReady) return;
+  try {
+    fetch(`${SUPABASE_URL}/rest/v1/sync_data?on_conflict=id`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates'
+      },
+      body: JSON.stringify({
+        id: SYNC_CODE,
+        content: state,
+        updated_at: new Date().toISOString()
+      }),
+      keepalive: true
+    });
+  } catch (e) {}
+}
+window.addEventListener('pagehide', flushPushOnExit);
 
 const originalSaveState = saveState;
 saveState = function() {
   originalSaveState();
-  pushToCloud();
+  if (cloudReady) pushToCloud(false);
 };
 
+$('syncPushBtn').addEventListener('click', async () => {
+  if (!cloudReady) cloudReady = true;
+  await pushToCloud(true);
+});
+
+$('syncPullBtn').addEventListener('click', async () => {
+  await pullFromCloud(false);
+});
+
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) pullFromCloud();
+  if (!document.hidden) pullFromCloud(true);
 });
 
 /* ============================================================
@@ -2852,8 +2926,7 @@ function init() {
   updateSortIndicators('#panel-trade', tradeSort);
   updateSortIndicators('#panel-record', recordSort);
 
-  // 页面加载后拉取云端数据
-  setTimeout(pullFromCloud, 800);
+  setTimeout(() => pullFromCloud(true), 600);
 }
 
 init();
